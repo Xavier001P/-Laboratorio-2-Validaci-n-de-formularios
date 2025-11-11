@@ -1,0 +1,106 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="form-card">
+
+  <!-- Nombre completo -->
+  <div class="form-group">
+    <label>Nombre completo*</label>
+    <input type="text" formControlName="fullName" placeholder="Ej: Anthony Javier Pardo" />
+    <div class="error" *ngIf="isInvalid('fullName')">
+      Ingrese su nombre completo (mínimo 5 caracteres).
+    </div>
+  </div>
+
+  <!-- Cédula -->
+  <div class="form-group">
+    <label>Número de cédula*</label>
+    <input type="text" formControlName="idNumber" placeholder="10 dígitos" />
+    <div class="error" *ngIf="isInvalid('idNumber')">
+      Ingrese un número de cédula válido (10 dígitos).
+    </div>
+  </div>
+
+  <!-- Fecha de nacimiento -->
+  <div class="form-group">
+    <label>Fecha de nacimiento*</label>
+    <input type="date" formControlName="birthDate" />
+    <div class="error" *ngIf="isInvalid('birthDate')">
+      Seleccione su fecha de nacimiento.
+    </div>
+  </div>
+
+  <!-- Correo electrónico -->
+  <div class="form-group">
+    <label>Correo electrónico*</label>
+    <input type="email" formControlName="email" placeholder="ejemplo@correo.com" />
+    <div class="error" *ngIf="isInvalid('email')">
+      Ingrese un correo electrónico válido.
+    </div>
+  </div>
+
+  <!-- País de residencia -->
+  <div class="form-group">
+    <label>País de residencia*</label>
+    <select formControlName="country">
+      <option value="" disabled selected>Seleccione un país</option>
+      <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+    </select>
+    <div class="error" *ngIf="isInvalid('country')">
+      Seleccione su país de residencia.
+    </div>
+  </div>
+
+  <!-- Sexo -->
+  <div class="form-group">
+    <label>Sexo*</label>
+    <div class="radio-group">
+      <label *ngFor="let g of genders">
+        <input type="radio" [value]="g" formControlName="gender" />
+        {{ g }}
+      </label>
+    </div>
+    <div class="error" *ngIf="isInvalid('gender')">
+      Seleccione una opción.
+    </div>
+  </div>
+
+  <!-- Biografía -->
+  <div class="form-group form-group-full">
+    <label>Biografía (min 100, max 1000 caracteres)*</label>
+    <textarea rows="4" formControlName="bio"
+      placeholder="Describa brevemente su perfil, intereses o experiencia."></textarea>
+    <div class="error" *ngIf="isInvalid('bio')">
+      La biografía debe tener entre 100 y 1000 caracteres.
+    </div>
+  </div>
+
+  <!-- Términos y condiciones -->
+  <div class="form-group form-group-full terms-group">
+    <label>
+      <input type="checkbox" formControlName="terms" />
+      Acepto los términos y condiciones*
+    </label>
+    <div class="error" *ngIf="isInvalid('terms')">
+      Debe aceptar los términos y condiciones.
+    </div>
+  </div>
+
+  <!-- Captcha -->
+  <div class="form-group form-group-full captcha-group">
+    <label>Captcha: ¿Cuánto es {{ captchaA }} + {{ captchaB }}?*</label>
+    <input type="number" formControlName="captcha" placeholder="Resultado" />
+    <div class="error" *ngIf="captchaError">{{ captchaError }}</div>
+    <div class="error" *ngIf="isInvalid('captcha') && !captchaError">
+      Resuelva el captcha para continuar.
+    </div>
+  </div>
+
+  <!-- Botón de envío -->
+  <div class="form-actions">
+    <button type="submit">ENVIAR FORMULARIO</button>
+  </div>
+
+  <!-- Mensaje de éxito -->
+  <div class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+</form>
